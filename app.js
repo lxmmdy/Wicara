@@ -39,7 +39,7 @@ async function init() {
   try {
     // Load meta.json
     try {
-      const metaRes = await fetch("./models/meta.json");
+      const metaRes = await fetch("./meta.json");
       if (metaRes.ok) {
         const meta = await metaRes.json();
         if (Array.isArray(meta.classes)) CLASSES = meta.classes;
@@ -51,7 +51,7 @@ async function init() {
 
     // Load TFLite WASM & model.tflite
     tflite.setWasmPath("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-tflite@0.0.1-alpha.10/dist/");
-    tfliteModel = await tflite.loadTFLiteModel("./models/model.tflite");
+    tfliteModel = await tflite.loadTFLiteModel("./model.tflite");
 
     // Load MediaPipe HandLandmarker (num_hands = 2)
     const vision = await FilesetResolver.forVisionTasks(
