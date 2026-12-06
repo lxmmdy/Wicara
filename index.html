@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wicara — Two-Way Malaysian Sign Language (BIM) Translator</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- TensorFlow.js & TFLite Web Runtime -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-tflite@0.0.1-alpha.10/dist/tf-tflite.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Wicara</h1>
+      <span>Real-Time Two-Way Bahasa Isyarat Malaysia (BIM) System</span>
+    </div>
+    <div id="modelStatus" class="badge loading">Loading TFLite & MediaPipe...</div>
+  </header>
+
+  <main class="container">
+    <!-- LEFT PANEL: SIGN -> TEXT & SPEECH -->
+    <section class="card">
+      <div class="card-header">
+        <h2>1. Sign to Text & Speech (Signer → Hearing)</h2>
+        <div class="controls">
+          <button id="btnStartCam" class="btn primary" disabled>Start Camera</button>
+          <button id="btnStopCam" class="btn secondary" disabled>Stop</button>
+        </div>
+      </div>
+
+      <div class="video-wrapper">
+        <video id="webcam" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div class="hud">
+          <span id="liveSign">Waiting...</span>
+          <span id="liveConf">0.0%</span>
+        </div>
+      </div>
+
+      <div class="output-box">
+        <label for="signTranscript">Translated Sentence:</label>
+        <textarea id="signTranscript" rows="3" placeholder="Detected BIM letters and words will appear here..."></textarea>
+        <div class="action-row">
+          <button id="btnSpace" class="btn outline">Space</button>
+          <button id="btnBackspace" class="btn outline">Backspace</button>
+          <button id="btnClear" class="btn outline">Clear</button>
+          <button id="btnSpeak" class="btn success">🔊 Speak (BM / EN)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: SPEECH / TEXT -> SIGN GUIDE -->
+    <section class="card">
+      <div class="card-header">
+        <h2>2. Speech to Sign (Hearing → Signer)</h2>
+        <button id="btnMic" class="btn primary">🎤 Start Listening</button>
+      </div>
+
+      <div class="output-box">
+        <label for="speechInput">Spoken or Typed Message (Malay / English):</label>
+        <textarea id="speechInput" rows="3" placeholder="Click 'Start Listening' or type a phrase (e.g., SAYA MAHU MAKAN)..."></textarea>
+        <button id="btnTranslateText" class="btn secondary">Convert to BIM Tokens</button>
+      </div>
+
+      <div class="sign-cards-area">
+        <h3>BIM Vocabulary & Fingerspelling Breakdown</h3>
+        <div id="bimVisualGrid" class="token-grid">
+          <p class="muted">Spoken words matching the 47 BIM classes appear as word cards; other words break down into A–Z fingerspelling.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
