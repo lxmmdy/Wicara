@@ -4,7 +4,7 @@ import {
   DrawingUtils
 } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm";
 
-// Fallback class list matching your 47-class model (overridden by models/meta.json if present)
+// Fallback class list matching your 47-class model (overridden by meta.json if present)
 let CLASSES = [
   "A","B","C","D","E","F","G","H","I","J","K","L","M",
   "N","O","P","Q","R","S","T","U","V","W","X","Y","Z",
@@ -50,8 +50,8 @@ async function init() {
       console.warn("Using default 47 classes & 0.70 threshold.");
     }
 
-    // Load TFLite WASM & model.tflite
-    tflite.setWasmPath("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-tflite@0.0.1-alpha.10/dist/");
+    // Load TFLite WASM (/wasm/ directory) & model.tflite
+    tflite.setWasmPath("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-tflite@0.0.1-alpha.10/wasm/");
     tfliteModel = await tflite.loadTFLiteModel("./model.tflite");
 
     // Load MediaPipe HandLandmarker (num_hands = 2)
@@ -74,7 +74,7 @@ async function init() {
     btnStartCam.disabled = false;
   } catch (err) {
     console.error(err);
-    statusBadge.textContent = `Init Error: ${err.message || err}`;
+    statusBadge.textContent = `Init Error: ${err?.message || err}`;
   }
 }
 
