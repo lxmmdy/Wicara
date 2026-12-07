@@ -147,10 +147,3 @@ If the page is laggy:
 - Web Speech API for voice recognition
 - Plain HTML, CSS and JavaScript, with no build step
 
-## License
-
-Add your license here (for example MIT).
-
-## Acknowledgements
-
-Add your name, team, dataset sources and anyone who helped record or review MSL signs.
