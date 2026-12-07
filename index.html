@@ -3,74 +3,101 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wicara — Two-Way Malaysian Sign Language (BIM) Translator</title>
+  <title>MSL Bidirectional Translator</title>
   <link rel="stylesheet" href="style.css" />
-  <!-- Compatible TensorFlow.js & TFLite Web Runtime -->
-  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-tflite@0.0.1-alpha.10/dist/tf-tflite.min.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <h1>Wicara</h1>
-      <span>Real-Time Two-Way Bahasa Isyarat Malaysia (BIM) System</span>
-    </div>
-    <div id="modelStatus" class="badge loading">Loading TFLite & MediaPipe...</div>
-  </header>
-
-  <main class="container">
-    <!-- LEFT PANEL: SIGN -> TEXT & SPEECH -->
-    <section class="card">
-      <div class="card-header">
-        <h2>1. Sign to Text & Speech (Signer → Hearing)</h2>
-        <div class="controls">
-          <button id="btnStartCam" class="btn primary" disabled>Start Camera</button>
-          <button id="btnStopCam" class="btn secondary" disabled>Stop</button>
+  <div class="app-shell">
+    <!-- 1) Top Caption Box -->
+    <section class="card caption-card">
+      <div class="caption-bar">
+        <span class="section-label">LIVE CONVERSATION CAPTION</span>
+        <div class="caption-actions">
+          <button id="btnUndo" class="btn" title="Shortcut: Backspace">Undo</button>
+          <button id="btnClear" class="btn" title="Shortcut: C">Clear</button>
+          <button id="btnFontDown" class="btn">A-</button>
+          <button id="btnFontUp" class="btn">A+</button>
         </div>
       </div>
+      <div id="captionBox" class="caption-display muted" tabindex="0">
+        Signs and speech will appear here.
+      </div>
+    </section>
 
-      <div class="video-wrapper">
+    <!-- 2) Camera (Left) + Simultaneous Sign & Voice Panel (Right) -->
+    <main class="workspace">
+      <div class="video-container">
         <video id="webcam" autoplay playsinline muted></video>
         <canvas id="overlay"></canvas>
-        <div class="hud">
-          <span id="liveSign">Waiting...</span>
-          <span id="liveConf">0.0%</span>
+        <div id="camPrompt" class="cam-prompt">
+          <button id="btnStartCam" class="btn primary large">Start Camera</button>
         </div>
       </div>
 
-      <div class="output-box">
-        <label for="signTranscript">Translated Sentence:</label>
-        <textarea id="signTranscript" rows="3" placeholder="Detected BIM letters and words will appear here..."></textarea>
-        <div class="action-row">
-          <button id="btnSpace" class="btn outline">Space</button>
-          <button id="btnBackspace" class="btn outline">Backspace</button>
-          <button id="btnClear" class="btn outline">Clear</button>
-          <button id="btnSpeak" class="btn success">🔊 Speak (BM / EN)</button>
+      <aside class="card side-panel">
+        <!-- Sign Section -->
+        <div class="panel-block">
+          <span class="section-label">RECOGNISED SIGN (LIVE)</span>
+          <div id="bigSign" class="big-sign">-</div>
+
+          <div class="meter-wrap">
+            <div class="meter-track">
+              <div id="confFill" class="meter-fill ok"></div>
+              <div id="thrMarker" class="thr-marker" title="Confidence Threshold"></div>
+            </div>
+            <span id="confText" class="muted-small">&nbsp;</span>
+          </div>
+
+          <span class="micro-label">HOLD STILL TO ADD</span>
+          <div class="meter-wrap">
+            <div class="meter-track thin">
+              <div id="holdFill" class="meter-fill primary"></div>
+            </div>
+          </div>
+
+          <div id="statusChip" class="status-chip idle">Show your hand to the camera</div>
         </div>
-      </div>
-    </section>
 
-    <!-- RIGHT PANEL: SPEECH / TEXT -> SIGN GUIDE -->
-    <section class="card">
-      <div class="card-header">
-        <h2>2. Speech to Sign (Hearing → Signer)</h2>
-        <button id="btnMic" class="btn primary">🎤 Start Listening</button>
-      </div>
+        <hr class="divider" />
 
-      <div class="output-box">
-        <label for="speechInput">Spoken or Typed Message (Malay / English):</label>
-        <textarea id="speechInput" rows="3" placeholder="Click 'Start Listening' or type a phrase (e.g., SAYA MAHU MAKAN)..."></textarea>
-        <button id="btnTranslateText" class="btn secondary">Convert to BIM Tokens</button>
-      </div>
+        <!-- Voice Section -->
+        <div class="panel-block">
+          <span class="section-label">VOICE TO TEXT (BM + EN)</span>
+          <div id="micState" class="mic-state">Mic Off (Press V or click Mic)</div>
 
-      <div class="sign-cards-area">
-        <h3>BIM Vocabulary & Fingerspelling Breakdown</h3>
-        <div id="bimVisualGrid" class="token-grid">
-          <p class="muted">Spoken words matching the 47 BIM classes appear as word cards; other words break down into A–Z fingerspelling.</p>
+          <div class="lang-row">
+            <button class="btn lang-btn active" data-lang="AUTO">AUTO</button>
+            <button class="btn lang-btn" data-lang="MS">MS</button>
+            <button class="btn lang-btn" data-lang="EN">EN</button>
+          </div>
+
+          <button id="btnVoice" class="icon-btn" title="Shortcut: V">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <rect x="9" y="3" width="6" height="10" rx="3" fill="currentColor" />
+                <path d="M5 11a7 7 0 0 0 14 0" />
+                <line x1="12" y1="18" x2="12" y2="21" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+              </svg>
+            </div>
+            <span>Toggle Mic (V)</span>
+          </button>
         </div>
+      </aside>
+    </main>
+
+    <!-- 3) Footer -->
+    <footer class="footer">
+      <div class="footer-left">
+        <label class="checkbox-label">
+          <input type="checkbox" id="chkFocus" />
+          Focus on hands
+        </label>
+        <span class="muted-small">Keys: V toggle mic | C clear | Backspace undo</span>
       </div>
-    </section>
-  </main>
+      <div id="statText" class="muted-small">Loading model...</div>
+    </footer>
+  </div>
 
   <script type="module" src="app.js"></script>
 </body>
