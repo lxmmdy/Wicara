@@ -330,3 +330,198 @@ canvas#overlay { z-index: 2; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Viewport-fit desktop layout — preserve the existing sage theme.
+   The camera and overlay share the same available space without cropping.
+   Short screens and mobile retain normal scrolling rather than hiding controls. */
+.caption-display.muted {
+  white-space: normal;
+}
+
+@media (min-width: 861px) and (min-height: 600px) {
+  .app-shell {
+    height: 100vh; /* Fallback for browsers without dynamic viewport units */
+    height: 100dvh;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 12px 20px 10px;
+  }
+
+  .brand-header {
+    padding: 12px 22px;
+  }
+  .brand-name {
+    font-size: clamp(1.6rem, 3.5vh, 2.1rem);
+  }
+  .brand-tagline {
+    margin-top: 4px;
+    font-size: .86rem;
+  }
+
+  .caption-card {
+    padding: 10px 15px 12px;
+  }
+  .caption-bar {
+    margin-bottom: 8px;
+  }
+  .caption-display {
+    height: clamp(68px, 11vh, 112px);
+    min-height: 0;
+    max-height: none;
+    padding: 10px 13px;
+    overflow-y: auto;
+  }
+  .caption-actions .btn {
+    padding: 6px 11px;
+  }
+
+  .workspace {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 12px;
+    align-items: stretch;
+  }
+  .video-container {
+    /* The original 4:3 ratio made the entire page too tall on wide screens. */
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  video, canvas#overlay {
+    object-fit: contain;
+  }
+
+  .side-panel {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 14px 16px;
+    justify-content: space-evenly;
+    gap: 7px;
+  }
+  .panel-block {
+    flex-shrink: 0;
+  }
+  .big-sign {
+    font-size: clamp(36px, 6vh, 58px);
+    min-height: 44px;
+    margin: 6px 0;
+  }
+  .big-sign.word {
+    font-size: clamp(24px, 4.2vh, 34px);
+  }
+  .meter-wrap {
+    gap: 4px;
+  }
+  .micro-label {
+    margin: 9px 0 4px;
+  }
+  .status-chip {
+    margin-top: 9px;
+    padding: 8px 10px;
+  }
+  .divider {
+    flex-shrink: 0;
+    margin: 6px 0;
+  }
+  .mic-state {
+    margin: 6px 0 8px;
+  }
+  .lang-row {
+    margin-bottom: 9px;
+  }
+  .lang-btn {
+    padding: 6px 10px;
+  }
+  .icon-box {
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+  }
+  .icon-box svg {
+    width: 27px;
+    height: 27px;
+  }
+  .icon-btn {
+    gap: 5px;
+  }
+  .footer {
+    padding-top: 7px;
+    gap: 7px;
+  }
+}
+
+/* Compact controls for laptop-height viewports. */
+@media (min-width: 861px) and (min-height: 600px) and (max-height: 740px) {
+  .app-shell {
+    gap: 8px;
+    padding: 9px 16px 8px;
+  }
+  .brand-header {
+    padding: 10px 18px;
+  }
+  .brand-name {
+    font-size: 1.75rem;
+  }
+  .caption-card {
+    padding: 8px 12px 10px;
+  }
+  .caption-display {
+    height: clamp(64px, 10vh, 78px);
+    padding: 8px 12px;
+  }
+  .caption-bar {
+    margin-bottom: 6px;
+  }
+  .side-panel {
+    padding: 10px 13px;
+    gap: 5px;
+  }
+  .big-sign {
+    font-size: 40px;
+    min-height: 39px;
+    margin: 4px 0;
+  }
+  .big-sign.word {
+    font-size: 28px;
+  }
+  .meter-track {
+    height: 11px;
+  }
+  .meter-track.thin {
+    height: 6px;
+  }
+  .micro-label {
+    margin: 6px 0 3px;
+  }
+  .status-chip {
+    margin-top: 7px;
+    padding: 6px 8px;
+  }
+  .divider {
+    margin: 3px 0;
+  }
+  .mic-state {
+    margin: 4px 0 6px;
+  }
+  .lang-row {
+    margin-bottom: 6px;
+  }
+  .lang-btn {
+    padding: 5px 9px;
+  }
+  .icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+  }
+  .icon-btn {
+    gap: 4px;
+  }
+  .footer {
+    padding-top: 5px;
+  }
+}
