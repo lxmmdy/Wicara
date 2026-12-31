@@ -3,25 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MSL Bidirectional Translator</title>
+  <title>WICARA | Malaysian Sign Language Translator</title>
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <meta name="theme-color" content="#E8604C" />
+  <meta name="theme-color" content="#254735" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- 1) Top Caption Box -->
+    <header class="brand-header">
+      <div>
+        <h1 class="brand-name">WICARA</h1>
+        <p class="brand-tagline">Real-time Malaysian Sign Language &amp; Speech-to-Text</p>
+      </div>
+      <div class="brand-project">UiTM &nbsp;·&nbsp; Final Year Project</div>
+    </header>
+
     <section class="card caption-card">
       <div class="caption-bar">
         <span class="section-label">LIVE CONVERSATION CAPTION</span>
         <div class="caption-actions">
           <button id="btnUndo" class="btn" title="Shortcut: Backspace">Undo</button>
           <button id="btnClear" class="btn" title="Shortcut: C">Clear</button>
-          <button id="btnFontDown" class="btn">A-</button>
-          <button id="btnFontUp" class="btn">A+</button>
+          <button id="btnFontDown" class="btn" aria-label="Decrease caption font size">A-</button>
+          <button id="btnFontUp" class="btn" aria-label="Increase caption font size">A+</button>
         </div>
       </div>
       <div id="captionBox" class="caption-display muted" tabindex="0">
@@ -29,22 +36,20 @@
       </div>
     </section>
 
-    <!-- 2) Camera (Left) + Simultaneous Sign & Voice Panel (Right) -->
     <main class="workspace">
       <div class="video-container">
         <video id="webcam" autoplay playsinline muted></video>
         <canvas id="overlay"></canvas>
         <div id="camPrompt" class="cam-prompt">
+          <p class="camera-message">Enable your camera to recognise BIM signs.</p>
           <button id="btnStartCam" class="btn primary large">Start Camera</button>
         </div>
       </div>
 
       <aside class="card side-panel">
-        <!-- Sign Section -->
         <div class="panel-block">
           <span class="section-label">RECOGNISED SIGN (LIVE)</span>
           <div id="bigSign" class="big-sign">-</div>
-
           <div class="meter-wrap">
             <div class="meter-track">
               <div id="confFill" class="meter-fill ok"></div>
@@ -52,30 +57,25 @@
             </div>
             <span id="confText" class="muted-small">&nbsp;</span>
           </div>
-
           <span class="micro-label">HOLD STILL TO ADD</span>
           <div class="meter-wrap">
             <div class="meter-track thin">
               <div id="holdFill" class="meter-fill primary"></div>
             </div>
           </div>
-
           <div id="statusChip" class="status-chip idle">Show your hand to the camera</div>
         </div>
 
         <hr class="divider" />
 
-        <!-- Voice Section -->
         <div class="panel-block">
           <span class="section-label">VOICE TO TEXT (BM + EN)</span>
           <div id="micState" class="mic-state">Mic Off (Press V or click Mic)</div>
-
           <div class="lang-row">
             <button class="btn lang-btn active" data-lang="AUTO">AUTO</button>
             <button class="btn lang-btn" data-lang="MS">MS</button>
             <button class="btn lang-btn" data-lang="EN">EN</button>
           </div>
-
           <button id="btnVoice" class="icon-btn" title="Shortcut: V">
             <div class="icon-box">
               <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -91,7 +91,6 @@
       </aside>
     </main>
 
-    <!-- 3) Footer -->
     <footer class="footer">
       <div class="footer-left">
         <label class="checkbox-label">
@@ -103,7 +102,6 @@
       <div id="statText" class="muted-small">Loading model...</div>
     </footer>
   </div>
-
   <script type="module" src="app.js"></script>
 </body>
 </html>
