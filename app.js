@@ -5,9 +5,9 @@ import {
 import { loadLiteRt, loadAndCompile, Tensor } from "https://cdn.jsdelivr.net/npm/@litertjs/core/+esm";
 
 // Constants matching app_logic.py & config.py
-const HOLD_FRAMES = 6;
+const HOLD_FRAMES = 4;
 const WORD_GAP_S = 2.0;
-const SMOOTH_N = 5;
+const SMOOTH_N = 3;
 const FLIP_CAMERA = true;
 const PLACEHOLDER = "Signs and speech will appear here.";
 
