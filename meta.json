@@ -1,5 +1,5 @@
 {
-  "model": "CNN",
+  "model": "CNN + Attention",
   "tflite": "dynamic",
   "labels": [
     "A",
@@ -48,7 +48,26 @@
     "TIDAK",
     "TOLONG",
     "WAKTU",
-    "YA"
+    "YA",
+    "I LOVE YOU",
+    "HAI",
+    "TERIMA KASIH",
+    "BAGUS",
+    "APA",
+    "DI MANA",
+    "SIAPA",
+    "KENAPA",
+    "NAMA",
+    "FAHAM",
+    "TUNGGU",
+    "BERHENTI",
+    "DUIT",
+    "TELEFON",
+    "RUMAH",
+    "KAWAN",
+    "TIDUR",
+    "KERJA",
+    "DOKTOR"
   ],
   "input_shape": [
     43,
